@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodoCambio | El pulso económico de Venezuela</title>
+    
+    <!-- Fuentes de Google: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --bg-color: #050507;
+            --text-main: #F5F5F7;
+            --text-muted: #86868B;
+            --accent-blue: #2997FF;
+            --accent-glow: rgba(41, 151, 255, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --font-main: 'Inter', sans-serif;
+            
+            /* Variables Calculadora One UI */
+            --calc-bg: #121212;
+            --calc-btn-bg: #1c1c1e;
+            --calc-btn-op: #2c2c2e;
+            --calc-green: #85e0a3;
+            --calc-red: #ff453a;
+        }
+
+        /* ================= RESET Y BASES ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ================= FONDO NEURONAL ================= */
+        #neural-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #FFFFFF 0%, #86868B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .glass-btn {
+            margin-top: 3rem;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-decoration: none;
+            background: rgba(41, 151, 255, 0.1);
+            border: 1px solid rgba(41, 151, 255, 0.3);
+            border-radius: 50px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px var(--accent-glow);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .glass-btn:hover {
+            background: rgba(41, 151, 255, 0.2);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(41, 151, 255, 0.5);
+            border-color: rgba(41, 151, 255, 0.6);
+        }
+
+        /* ================= SELLOS DE CONFIANZA ================= */
+        .trust-section {
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .trust-title {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badges-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 1000px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .trust-badge:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .trust-badge i { font-size: 1.5rem; }
+        .trust-badge span { font-weight: 500; font-size: 1rem; color: var(--text-main); }
+        .trust-badge a { color: inherit; text-decoration: none; opacity: 0.7; font-size: 0.9em; }
+        .trust-badge a:hover { opacity: 1; text-decoration: underline; }
+
+        .bcv-icon { color: #FFD700; }
+        .dapi-icon { color: #00FF7F; }
+        .dvzla-icon { color: #2997FF; }
+        .rafnix-icon { color: #FF9F0A; }
+        .crypto-icon { color: #F3BA2F; }
+
+        /* ================= CALCULADORA ONE UI 5 ================= */
+        .calculator-section {
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calc-wrapper {
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 360px;
+            background: var(--calc-bg);
+            border-radius: 36px;
+            padding: 24px 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+
+        .calc-rate-selectors {
+            display: flex;
+            background: var(--calc-btn-bg);
+            border-radius: 20px;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        .rate-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 10px 0;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .rate-btn.active {
+            background: #2c2c2e;
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .calc-rate-display {
+            text-align: center;
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            opacity: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--calc-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--calc-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(133, 224, 163, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(133, 224, 163, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(133, 224, 163, 0); }
+        }
+
+        .calc-display {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 10px 5px 25px;
+        }
+
+        .calc-history {
+            min-height: 24px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .calc-input {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #fff;
+            margin: 0;
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            letter-spacing: -2px;
+        }
+        
+        .calc-input::-webkit-scrollbar { display: none; }
+
+        .calc-converted {
+            font-size: 1.1rem;
+            color: var(--calc-green);
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .calc-keypad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .calc-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--calc-btn-bg);
+            color: #fff;
+            font-weight: 400;
+            transition: filter 0.2s, transform 0.1s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .calc-btn:active { filter: brightness(1.5); transform: scale(0.95); }
+        .calc-btn.operator { background: var(--calc-btn-op); font-size: 1.8rem; font-weight: 300; }
+        .calc-btn.btn-equal { background: var(--calc-green); color: #000; font-size: 2rem; font-weight: 400; }
+        .text-red { color: var(--calc-red) !important; }
+        .text-blue { color: var(--accent-blue) !important; }
+
+        /* ================= POLÍTICAS DE PRIVACIDAD ================= */
+        .policies-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .grid-policies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .policy-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .policy-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .policy-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(41, 151, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+        }
+
+        .policy-card h3 { font-size: 1.25rem; margin-bottom: 1rem; font-weight: 600; }
+        .policy-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        /* ================= OPEN SOURCE & LICENCIA ================= */
+        .about-section {
+            padding: 5rem 3rem;
+            max-width: 1000px;
+            margin: 0 auto 4rem auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #2997FF 0%, #85e0a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .about-block h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-block h3 i { color: var(--accent-blue); }
+        .about-block p, .about-block li { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .about-block ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+        .about-block li { margin-bottom: 0.5rem; }
+        .about-block li strong { color: var(--text-main); }
+        
+        .code-box {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: monospace;
+            color: #85e0a3;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .license-box {
+            background: rgba(41, 151, 255, 0.05);
+            border: 1px solid rgba(41, 151, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .license-box a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+        .license-box a:hover { text-decoration: underline; }
+
+        /* ================= BOTÓN FLOTANTE BINANCE (DONACIONES) ================= */
+        .donate-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #F3BA2F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(243, 186, 47, 0.4);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .donate-fab:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(243, 186, 47, 0.6);
+        }
+
+        .donate-fab svg {
+            width: 35px;
+            height: 35px;
+            fill: #000;
+        }
+
+        /* ================= MODAL DE DONACIONES ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover { color: #fff; }
+
+        .modal-icon {
+            color: #F3BA2F;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        
+        .modal-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .pay-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed rgba(243, 186, 47, 0.5);
+            padding: 1.2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pay-box-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pay-id-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pay-id {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #F3BA2F;
+            letter-spacing: 2px;
+        }
+
+        .btn-copy {
+            background: rgba(243, 186, 47, 0.15);
+            color: #F3BA2F;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-copy:hover {
+            background: #F3BA2F;
+            color: #000;
+        }
+
+        .modal-footer-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer-info a { color: var(--accent-blue); text-decoration: none; }
+        .modal-footer-info a:hover { text-decoration: underline; }
+
+        .dev-credit {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        .dev-credit strong { color: var(--text-muted); }
+
+        /* ================= FOOTER ================= */
+        footer {
+            padding: 5rem 2rem 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(to top, #000000 0%, transparent 100%);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-brand { font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; }
+        .footer-slogan { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.5; }
+        .footer-bottom { margin-top: 4rem; font-size: 0.85rem; color: #555; }
+
+        /* ================= ANIMACIONES ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <canvas id="neural-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <!-- Hero Section -->
+        <main class="hero reveal">
+            <h1>NodoCambio</h1>
+            <p>Tu ventana definitiva al pulso económico de Venezuela.</p>
+            
+            <!-- EL ENLACE DE DESCARGA DIRECTA ACTUALIZADO -->
+            <a href="https://www.dropbox.com/scl/fi/m0405vg00wm94mfr2z61o/nodocambio.apk?rlkey=ioj96jak4iuhkbmok3knlh3kj&st=5ux9wjf8&dl=1" class="glass-btn">
+                <i class="fa-brands fa-android"></i>
+                Descargar NodoCambio APK
+            </a>
+        </main>
+
+        <!-- Sellos de Confianza -->
+        <section class="trust-section reveal">
+            <h3 class="trust-title">Motores de Datos Oficiales y APIs Aliadas</h3>
+            <div class="badges-grid">
+                <div class="trust-badge">
+                    <i class="fa-solid fa-building-columns bcv-icon"></i>
+                    <span>Banco Central de Venezuela</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-users-between-lines crypto-icon"></i>
+                    <span>Binance P2P API (<a href="https://p2p.binance.com" target="_blank">p2p.binance.com</a>)</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-bolt dapi-icon"></i>
+                    <span>DolarAPI</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-coins crypto-icon"></i>
+                    <span>CriptoYa</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fa-solid fa-database dvzla-icon"></i>
+                    <span>DolarVZLA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora estilo One UI 5 -->
+        <section class="calculator-section reveal">
+            <h2 class="section-title">Calculadora Integrada</h2>
+            <p class="section-subtitle">Saca tus cuentas en tiempo real (Conectada a la web BCV y Binance).</p>
+            
+            <div class="calc-wrapper">
+                <div class="calc-rate-selectors">
+                    <button class="rate-btn active" data-rate="bcv">BCV $</button>
+                    <button class="rate-btn" data-rate="eur">EUR €</button>
+                    <button class="rate-btn" data-rate="usdt">Tether</button>
+                </div>
+                <div class="calc-rate-display">
+                    <div class="live-indicator"></div>
+                    Tasa actual: <span id="current-rate-value">...</span> Bs.
+                </div>
+                
+                <div class="calc-display">
+                    <div class="calc-history" id="calc-history"></div>
+                    <div class="calc-input" id="calc-input">0</div>
+                    <div class="calc-converted">
+                        ≈ <span id="calc-bs-result">0,00</span> Bs.
+                    </div>
+                </div>
+
+                <div class="calc-keypad">
+                    <button class="calc-btn operator text-red" onclick="calcAction('C')">C</button>
+                    <button class="calc-btn operator" onclick="calcAction('()')">( )</button>
+                    <button class="calc-btn operator" onclick="calcAction('%')">%</button>
+                    <button class="calc-btn operator text-blue" onclick="calcAction('/')">÷</button>
+
+                    <button class="calc-btn number" onclick="calcAction('7')">7</button>
+                    <button class="calc-btn number" onclick="calcAction('8')">8</button>
+                    <button class="calc-btn number" onclick="calcAction('9')">9</button>
+                    <button class="calc-btn operator text-blue" onclick="calcAction('*')">×</button>
+
+                    <button class="calc-btn number" onclick="calcAction('4')">4</button>
+                    <button class="calc-btn number" onclick="calcAction('5')">5</button>
+                    <button class="calc-btn number" onclick="calcAction('6')">6</button>
+                    <button class="calc-btn operator text-blue" onclick="calcAction('-')">-</button>
+
+                    <button class="calc-btn number" onclick="calcAction('1')">1</button>
+                    <button class="calc-btn number" onclick="calcAction('2')">2</button>
+                    <button class="calc-btn number" onclick="calcAction('3')">3</button>
+                    <button class="calc-btn operator text-blue" onclick="calcAction('+')">+</button>
+
+                    <button class="calc-btn number" onclick="calcAction('00')">00</button>
+                    <button class="calc-btn number" onclick="calcAction('0')">0</button>
+                    <button class="calc-btn number" onclick="calcAction('.')">.</button>
+                    <button class="calc-btn operator btn-equal" onclick="calcAction('=')">=</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Políticas -->
+        <section class="policies-section">
+            <h2 class="section-title reveal">Transparencia por Diseño</h2>
+            <p class="section-subtitle reveal">Nuestros compromisos inquebrantables con tu seguridad.</p>
+            
+            <div class="grid-policies">
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <h3>1. Transparencia BCV Garantizada</h3>
+                    <p>Replica matemática y fielmente las cifras oficiales del BCV. Sin alteraciones, sin demoras.</p>
+                </div>
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>2. Precisión Algorítmica P2P</h3>
+                    <p>Nuestra tasa USDT utiliza ponderación basada en las APIs internacionales como Binance P2P.</p>
+                </div>
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>3. Privacidad Total (Zero-Data)</h3>
+                    <p>No exige registros, no captura tu nombre, correo ni rastrea información financiera.</p>
+                </div>
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>4. Permisos Estrictamente Mínimos</h3>
+                    <p>Solo solicitamos acceso a Internet para actualizar las tasas en tu dispositivo.</p>
+                </div>
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-ghost"></i></div>
+                    <h3>5. Uso Anónimo Constante</h3>
+                    <p>No empleamos cookies de seguimiento ni telemetría oculta.</p>
+                </div>
+                <div class="policy-card reveal">
+                    <div class="policy-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>6. Actualización Inmediata</h3>
+                    <p>Flujo de sincronización en tiempo real que captura las variaciones al instante.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Open Source / Licencia -->
+        <section class="about-section reveal">
+            <div class="about-header">
+                <h2>📊 NodoCambio v2.2</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto;">Solución profesional y multiplataforma para el monitoreo de tasas de cambio en tiempo real, desarrollada íntegramente en <strong>Python</strong> con el motor de <strong>Flet/Flutter</strong>.</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-block">
+                    <h3><i class="fa-solid fa-rocket"></i> Características</h3>
+                    <ul>
+                        <li><strong>Sincronización Real:</strong> Consulta de tasas oficiales (BCV) y mercado paralelo al instante.</li>
+                        <li><strong>Multiplataforma:</strong> Disponible para Windows (.exe) y Android (.apk).</li>
+                        <li><strong>Modo Offline:</strong> Persistencia de datos local para consultas sin conexión.</li>
+                        <li><strong>Calculadora Integrada:</strong> Soporte para cálculo de IGTF (3%) y conversiones rápidas.</li>
+                        <li><strong>Interfaz Moderna:</strong> Diseño optimizado con soporte para Dark Mode.</li>
+                    </ul>
+                </div>
+                <div class="about-block">
+                    <h3><i class="fa-solid fa-laptop-code"></i> Instalación para Desarrolladores</h3>
+                    <p>1. Clona el repositorio:</p>
+                    <div class="code-box">git clone https://github.com/tu-usuario/nodocambio.git</div>
+                    <p>2. Instala las dependencias:</p>
+                    <div class="code-box">pip install -r requirements.txt</div>
+                    <p>3. Ejecuta la app:</p>
+                    <div class="code-box">flet run main.py</div>
+                </div>
+            </div>
+
+            <div class="license-box">
+                <i class="fa-solid fa-scale-balanced" style="font-size: 2rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                <h3 style="margin-bottom: 0.5rem; color: #fff;">Licencia de Código Abierto</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Este proyecto está bajo la licencia <a href="https://choosealicense.com/licenses/gpl-3.0/" target="_blank">GNU GPLv3</a>. Esto significa que puedes usar, estudiar y modificar el código, siempre y cuando mantengas la misma licencia y acredites al autor original. Consulta el archivo <code>LICENSE</code> adjunto para ver los términos legales completos.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="reveal">
+            <div class="footer-brand">NodoCambio</div>
+            <p class="footer-slogan">"Hecho a base de código venezolano para los venezolanos, amor criollo por lo nuestro ❤️🇻🇪"</p>
+            <div class="footer-bottom">
+                &copy; <span id="year"></span> DAMJAV Developing. Todos los derechos reservados.<br>
+                Desarrollado por Jose R. CEO de DAMJAV DEVELOPING
+            </div>
+        </footer>
+    </div>
+
+    <!-- ================= FAB Y MODAL DE DONACIONES ================= -->
+    <!-- Botón Flotante de Binance -->
+    <div class="donate-fab" onclick="openDonateModal()" title="Apoyar el proyecto">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7164 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7394 2.7154-2.7394-2.7154L21.2606 9.2836zM7.376 10.0798l-2.7175-2.7164 7.353-7.353 7.353 7.353-2.7175 2.7164-4.6355-4.6595-4.6356 4.6595zM2.7394 9.2836L5.4788 12l-2.7394 2.7154L0 12l2.7394-2.7164zm9.249 5.4318l2.7175-2.7164-2.7175-2.7154-2.7175 2.7154 2.7175 2.7164z"/>
+        </svg>
+    </div>
+
+    <!-- Modal de Donaciones -->
+    <div class="modal-overlay" id="donate-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDonateModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-icon">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            
+            <h3 class="modal-title">Soporte y Donaciones</h3>
+            <p class="modal-desc">Si NodoCambio te ha sido útil y deseas apoyar el desarrollo continuo o necesitas soporte técnico prioritario, puedes colaborar exclusivamente a través de <strong>USDT (Tether)</strong> vía <strong>Binance Pay</strong>.</p>
+            
+            <div class="pay-box">
+                <span class="pay-box-title">Binance Pay ID</span>
+                <div class="pay-id-wrapper">
+                    <span class="pay-id" id="binance-pay-id">537937486</span>
+                    <button class="btn-copy" id="copy-btn" onclick="copyPayId()" title="Copiar ID">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <p class="modal-footer-info">
+                Moneda preferida: <strong>USDT (Tether)</strong><br><br>
+                Contacto: Envía la captura de pantalla de tu colaboración para soporte o agradecimientos a: <br>
+                <a href="mailto:info.damjav@gmail.com"><strong>info.damjav@gmail.com</strong></a>
+            </p>
+
+            <div class="dev-credit">
+                Desarrollado por <strong>Jose R. CEO de DAMJAV DEVELOPING</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- LÓGICA DEL MODAL DE DONACIONES ---
+        const modalDonate = document.getElementById('donate-modal');
+
+        function openDonateModal() {
+            modalDonate.classList.add('active');
+        }
+
+        function closeDonateModal() {
+            modalDonate.classList.remove('active');
+        }
+
+        // Cerrar modal al hacer clic afuera
+        modalDonate.addEventListener('click', (e) => {
+            if (e.target === modalDonate) {
+                closeDonateModal();
+            }
+        });
+
+        // Copiar ID de Binance Pay
+        function copyPayId() {
+            const payId = document.getElementById('binance-pay-id').innerText;
+            navigator.clipboard.writeText(payId).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const originalHtml = btn.innerHTML;
+                
+                // Efecto visual de copiado exitoso
+                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                btn.style.background = '#00FF7F';
+                btn.style.color = '#000';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.style.background = 'rgba(243, 186, 47, 0.15)';
+                    btn.style.color = '#F3BA2F';
+                }, 2000);
+            }).catch(err => console.error('Error al copiar: ', err));
+        }
+
+        // --- FETCH A APIS PÚBLICAS Y CALCULADORA ---
+        const appRates = { bcv: 36.25, eur: 39.40, usdt: 38.90 };
+        let currentActiveRate = 'bcv';
+        let calcExpression = '';
+        
+        const rateDisplay = document.getElementById('current-rate-value');
+        const calcInput = document.getElementById('calc-input');
+        const calcBsResult = document.getElementById('calc-bs-result');
+        const calcHistory = document.getElementById('calc-history');
+
+        function updateRateDisplay() {
+            rateDisplay.textContent = new Intl.NumberFormat('es-VE', { 
+                minimumFractionDigits: 2, maximumFractionDigits: 2 
+            }).format(appRates[currentActiveRate]);
+        }
+
+        async function fetchRealRates() {
+            try {
+                const resBcv = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+                if (resBcv.ok) {
+                    const data = await resBcv.json();
+                    if (data.promedio) appRates.bcv = data.promedio;
+                }
+            } catch (e) { console.warn("DolarAPI BCV Falló"); }
+
+            try {
+                const resEur = await fetch('https://ve.dolarapi.com/v1/euros/oficial');
+                if (resEur.ok) {
+                    const data = await resEur.json();
+                    if (data.promedio) appRates.eur = data.promedio;
+                }
+            } catch (e) { console.warn("DolarAPI Euro Falló"); }
+
+            try {
+                const resUsdt = await fetch('https://criptoya.com/api/binancep2p/USDT/VES/0.1');
+                if (resUsdt.ok) {
+                    const data = await resUsdt.json();
+                    if (data.ask) appRates.usdt = data.ask;
+                }
+            } catch (e) { console.warn("CriptoYa Binance Falló"); }
+
+            updateRateDisplay();
+            updateConversion();
+        }
+
+        fetchRealRates();
+
+        document.querySelectorAll('.rate-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                currentActiveRate = e.target.getAttribute('data-rate');
+                updateRateDisplay();
+                updateConversion();
+            });
+        });
+
+        updateRateDisplay();
+
+        function calcAction(val) {
+            if (val === 'C') {
+                calcExpression = '';
+                calcHistory.textContent = '';
+            } else if (val === '=') {
+                try {
+                    let evalExpr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
+                    let result = eval(evalExpr);
+                    if(result !== undefined) {
+                        calcHistory.textContent = calcExpression + ' =';
+                        calcExpression = result.toString();
+                    }
+                } catch (e) {}
+            } else if (val === '()') {
+                const openCount = (calcExpression.match(/\(/g) ||[]).length;
+                const closeCount = (calcExpression.match(/\)/g) ||[]).length;
+                calcExpression += (openCount > closeCount) ? ')' : '(';
+            } else {
+                if (calcExpression === '0' && val !== '.') calcExpression = '';
+                if (val === '*') val = '×';
+                if (val === '/') val = '÷';
+                calcExpression += val;
+            }
+
+            calcInput.textContent = calcExpression || '0';
+            calcInput.scrollLeft = calcInput.scrollWidth; 
+            updateConversion();
+        }
+
+        function updateConversion() {
+            try {
+                let evalExpr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
+                let tempRes = evalExpr ? eval(evalExpr) : 0;
+                if (isNaN(tempRes) || !isFinite(tempRes)) tempRes = 0;
+                
+                let bs = tempRes * appRates[currentActiveRate];
+                
+                calcBsResult.textContent = new Intl.NumberFormat('es-VE', { 
+                    minimumFractionDigits: 2, maximumFractionDigits: 2 
+                }).format(bs);
+            } catch {}
+        }
+
+        // --- ANIMACIONES DE REVELADO (SCROLL) ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- MAPA NEURONAL (CANVAS INTERACTIVO) ---
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles =[];
+        const properties = {
+            particleCount: 80, particleRadius: 1.5, particleSpeed: 0.5,
+            lineLength: 150, particleColor: 'rgba(255, 255, 255, 0.4)',
+            lineColor: 'rgba(41, 151, 255, ', mouseRadius: 200
+        };
+        let mouse = { x: null, y: null };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            properties.particleCount = width < 768 ? 40 : 80;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('touchmove', e => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width; this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * properties.particleSpeed;
+                this.vy = (Math.random() - 0.5) * properties.particleSpeed;
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, properties.particleRadius, 0, Math.PI * 2);
+                ctx.fillStyle = properties.particleColor; ctx.fill();
+            }
+            update() {
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+                this.x += this.vx; this.y += this.vy;
+                if (mouse.x && mouse.y) {
+                    let dx = mouse.x - this.x, dy = mouse.y - this.y;
+                    if (Math.sqrt(dx * dx + dy * dy) < properties.mouseRadius) {
+                        this.x += dx * 0.005; this.y += dy * 0.005;
+                    }
+                }
+            }
+        }
+
+        function initParticles() {
+            particles =[];
+            for (let i = 0; i < properties.particleCount; i++) particles.push(new Particle());
+        }
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < properties.lineLength) {
+                        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = properties.lineColor + ((1 - (dist / properties.lineLength)) * 0.3) + ')';
+                        ctx.lineWidth = 1; ctx.stroke();
+                    }
+                }
+                if (mouse.x && mouse.y) {
+                    let dx = particles[i].x - mouse.x, dy = particles[i].y - mouse.y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < properties.mouseRadius) {
+                        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = properties.lineColor + ((1 - (dist / properties.mouseRadius)) * 0.6) + ')';
+                        ctx.lineWidth = 1.5; ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            requestAnimationFrame(animate);
+        }
+
+        resize(); animate();
+    </script>
+</body>
+</html>
